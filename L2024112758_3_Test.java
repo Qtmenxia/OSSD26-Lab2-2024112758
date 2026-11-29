@@ -7,6 +7,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -471,5 +472,20 @@ public class L2024112758_3_Test {
             List<Integer> result = solution.largestDivisibleSubset(nums);
             assertValidAndOptimal(copy, result, bruteForceMaxSize(copy));
         }
+    }
+
+    /**
+     * 测试目的：补充用例（评审人：2024113258 孙戴琛），验证方法不修改入参数组（无副作用）。
+     * 测试用例：nums = [8,1,4,2]，调用后断言数组内容与调用前完全一致（未被升序排序）。
+     * 预期结果：返回仍为长度 4 的合法最优子集，且实参数组保持 [8,1,4,2] 不变。
+     */
+    @Test
+    @DisplayName("补充用例-入参数组不被修改（无副作用）")
+    public void testInputArrayNotModified() {
+        int[] nums = {8, 1, 4, 2};
+        int[] original = nums.clone();
+        List<Integer> result = solution.largestDivisibleSubset(nums);
+        assertValidAndOptimal(original, result, 4);
+        assertArrayEquals(original, nums, "largestDivisibleSubset 不应修改调用方传入的数组");
     }
 }
